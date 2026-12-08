@@ -40,6 +40,7 @@ Usage:
   worldkeeper [flags]                 run the watcher, tray icon and web UI (default)
   worldkeeper list                    list discovered worlds
   worldkeeper backup <world-id>       save a manual snapshot now
+  worldkeeper install-desktop         add a Linux applications menu entry
   worldkeeper version
 
 Flags:
@@ -71,6 +72,23 @@ func run() error {
 
 	if flag.Arg(0) == "version" {
 		fmt.Println(version)
+		return nil
+	}
+	if flag.Arg(0) == "install-desktop" {
+		if runtime.GOOS != "linux" {
+			return errors.New("install-desktop is only available on Linux")
+		}
+		if flag.NArg() != 1 {
+			return errors.New("usage: worldkeeper install-desktop")
+		}
+		executable, err := os.Executable()
+		if err != nil {
+			return err
+		}
+		if err := shell.InstallDesktop(executable); err != nil {
+			return fmt.Errorf("install desktop entry: %w", err)
+		}
+		fmt.Println("Added Worldkeeper to the applications menu.")
 		return nil
 	}
 
