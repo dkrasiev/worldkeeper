@@ -33,7 +33,9 @@ Download the file for your system from [Releases](https://github.com/dkrasiev/wo
 | Windows on ARM | `windows_arm64.zip` |
 | macOS (Apple Silicon and Intel) | `macOS.zip`: the app |
 | macOS, command line only | `darwin_arm64.tar.gz` (Apple Silicon) / `darwin_amd64.tar.gz` (Intel) |
-| Linux | `linux_amd64.tar.gz` / `linux_arm64.tar.gz` |
+| Linux | `.deb` (Debian/Ubuntu), `.rpm` (Fedora), or `linux_amd64.tar.gz` / `linux_arm64.tar.gz` |
+
+The Linux packages add Worldkeeper to the applications menu with its icon.
 
 **Windows and Linux:** unpack the archive and run `worldkeeper`. On the first start your browser opens the UI at `http://127.0.0.1:25599`. On Windows, put `worldkeeper.exe` where it will stay before the first start: that start also adds Worldkeeper to the [Start menu](#start-menu-windows).
 
