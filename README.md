@@ -36,6 +36,11 @@ Download the file for your system from [Releases](https://github.com/dkrasiev/wo
 | Linux | `.deb` (Debian/Ubuntu), `.rpm` (Fedora), or `linux_amd64.tar.gz` / `linux_arm64.tar.gz` |
 
 The Linux packages add Worldkeeper to the applications menu with its icon.
+If you use the Linux tar.gz, unpack it into its permanent location and run
+`./worldkeeper install-desktop` to add it to your applications menu. Run the
+command again if you move the binary. To remove the launcher, delete
+`applications/worldkeeper.desktop` and the `worldkeeper.png` icons under
+`icons/hicolor` in your user data directory (normally `~/.local/share`).
 
 **Windows and Linux:** unpack the archive and run `worldkeeper`. On the first start your browser opens the UI at `http://127.0.0.1:25599`. On Windows, put `worldkeeper.exe` where it will stay before the first start: that start also adds Worldkeeper to the [Start menu](#start-menu-windows).
 
