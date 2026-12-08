@@ -3,6 +3,7 @@ version: 2
 before:
   hooks:
     - make web
+    - env -u GOOS -u GOARCH go run ./tools/linuxdesktop .linux-desktop
     # Windows resources for worldkeeper.exe: the app icon (the grass block,
     # drawn by tools/winicon) and the version info that Explorer's
     # Properties and Task Manager show (product name, description and
@@ -80,6 +81,24 @@ archives:
         formats: [zip]
     files: [LICENSE, README.md]
 
+nfpms:
+  - id: linux-packages
+    ids: [linux]
+    package_name: worldkeeper
+    vendor: Worldkeeper
+    homepage: https://github.com/dkrasiev/worldkeeper
+    maintainer: Dmitry Krasiev <dmitrykrasiev@gmail.com>
+    description: Automatic backups for Minecraft Java Edition worlds
+    license: MIT
+    formats: [deb, rpm]
+    bindir: /usr/bin
+    contents:
+      - src: .linux-desktop/applications/worldkeeper.desktop
+        dst: /usr/share/applications/worldkeeper.desktop
+      - src: .linux-desktop/icons/
+        dst: /usr/share/icons/
+        type: tree
+
 checksum:
   name_template: checksums.txt
   extra_files:
@@ -105,7 +124,7 @@ release:
     | Windows on ARM | `worldkeeper_{{ .Version }}_windows_arm64.zip` |
     | macOS (Apple Silicon and Intel) | `Worldkeeper_{{ .Version }}_macOS.zip`: unzip and move `Worldkeeper.app` to Applications |
     | macOS, bare binary | `worldkeeper_{{ .Version }}_darwin_arm64.tar.gz` / `worldkeeper_{{ .Version }}_darwin_amd64.tar.gz` |
-    | Linux | `worldkeeper_{{ .Version }}_linux_amd64.tar.gz` / `worldkeeper_{{ .Version }}_linux_arm64.tar.gz` |
+    | Linux | `.deb` (Debian/Ubuntu), `.rpm` (Fedora), or the Linux `.tar.gz` archive for your architecture |
 
     **The binaries are not signed:**
     - **Windows:** SmartScreen warns on the first run. Click *More info → Run anyway*.
