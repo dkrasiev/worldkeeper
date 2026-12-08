@@ -3,7 +3,7 @@ version: 2
 before:
   hooks:
     - make web
-    - env -u GOOS -u GOARCH go run ./tools/linuxdesktop dist/linux-desktop
+    - env -u GOOS -u GOARCH go run ./tools/linuxdesktop .linux-desktop
     # Windows resources for worldkeeper.exe: the app icon (the grass block,
     # drawn by tools/winicon) and the version info that Explorer's
     # Properties and Task Manager show (product name, description and
@@ -93,9 +93,9 @@ nfpms:
     formats: [deb, rpm]
     bindir: /usr/bin
     contents:
-      - src: dist/linux-desktop/applications/worldkeeper.desktop
+      - src: .linux-desktop/applications/worldkeeper.desktop
         dst: /usr/share/applications/worldkeeper.desktop
-      - src: dist/linux-desktop/icons/
+      - src: .linux-desktop/icons/
         dst: /usr/share/icons/
         type: tree
 
